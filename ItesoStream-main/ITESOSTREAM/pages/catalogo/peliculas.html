@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<!-- Catálogo de películas: muestra tarjetas y controles de búsqueda y filtrado. -->
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#10251d" name="theme-color"/>
+<title>
+   Películas | ITESOSTREAM
+  </title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="../../assets/css/styles.css" rel="stylesheet"/>
+</head>
+<body>
+<!-- Barra de navegación principal: enlaza las secciones públicas del sitio. -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
+<div class="container-fluid px-lg-5">
+<a class="navbar-brand fw-bold brand" href="../../index.html">
+<span class="brand-mark">
+      ▶
+     </span>
+     ITESO
+     <span>
+      STREAM
+     </span>
+</a>
+<button class="navbar-toggler" data-bs-target="#mainNav" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon">
+</span>
+</button>
+<div class="collapse navbar-collapse" id="mainNav">
+<ul class="navbar-nav mx-auto gap-lg-3">
+<li class="nav-item">
+<a class="nav-link" href="../../index.html">
+        Inicio
+       </a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="peliculas.html">
+        Películas
+       </a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="series.html">
+        Series
+       </a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="categorias.html">
+        Categorías
+       </a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="../cuenta/perfil.html">
+        Mi perfil
+       </a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="../../admin/dashboard.html">
+        Administración
+       </a>
+</li>
+</ul>
+<form action="peliculas.html" class="d-flex search-nav">
+<input class="form-control form-control-sm" name="q" placeholder="Buscar contenido"/>
+<button class="btn btn-sm btn-success ms-2">
+       Buscar
+      </button>
+</form>
+</div>
+</div>
+</nav>
+<!-- Contenido principal de esta página. -->
+<main class="container py-5">
+<!-- Encabezado de página: título y descripción de la vista. -->
+<div class="page-heading">
+<div>
+<span class="eyebrow">
+      CATÁLOGO ITESOSTREAM
+     </span>
+<h1>
+      Películas
+     </h1>
+<p>
+      Encuentra tu próxima historia favorita.
+     </p>
+</div>
+<span class="text-secondary small" id="catalogStatus">Catálogo ITESOSTREAM</span>
+</div>
+<!-- Controles de búsqueda, categoría y orden del catálogo. -->
+<div class="filter-bar">
+<input class="form-control" id="catalogSearch" placeholder="Buscar por título..."/>
+<select class="form-select" id="genreFilter">
+<option value="">
+      Todas las categorías
+     </option>
+<option>
+      Acción
+     </option>
+<option>
+      Ciencia ficción
+     </option>
+<option>
+      Drama
+     </option>
+<option>
+      Aventura
+     </option>
+<option>
+      Comedia
+     </option>
+<option>
+      Fantasía
+     </option>
+</select>
+<select class="form-select" id="sortFilter">
+<option value="">
+      Ordenar por
+     </option>
+<option value="az">
+      Nombre A-Z
+     </option>
+<option value="za">
+      Nombre Z-A
+     </option>
+</select>
+</div>
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3" id="catalogGrid">
+<div class="col">
+<a class="content-card" href="../contenido/detalle-pelicula.html">
+<div class="poster">
+<img alt="Póster de Dune: Parte Dos" loading="lazy" src="https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohI6oy4D0C6h4w4D8.jpg"/>
+<span class="poster-label">
+        Película
+       </span>
+<span class="poster-play">
+        ▶
+       </span>
+</div>
+<div class="pt-2">
+<h3>Dune: Parte Dos</h3>
+<p>2024<span> · </span>Ciencia ficción</p>
+</div>
+</a>
+</div>
+<div class="col">
+<a class="content-card" href="../contenido/detalle-pelicula.html">
+<div class="poster">
+<img alt="Póster de Oppenheimer" loading="lazy" src="https://image.tmdb.org/t/p/w500/ptpr0kGAckfQkJeJIt8st5dglvd.jpg"/>
+<span class="poster-label">
+        Película
+       </span>
+<span class="poster-play">
+        ▶
+       </span>
+</div>
+<div class="pt-2">
+<h3>Oppenheimer</h3>
+<p>2023<span> · </span>Drama · Historia</p>
+</div>
+</a>
+</div>
+<div class="col">
+<a class="content-card" href="../contenido/detalle-pelicula.html">
+<div class="poster">
+<img alt="Póster de Barbie" loading="lazy" src="https://image.tmdb.org/t/p/w500/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg"/>
+<span class="poster-label">
+        Película
+       </span>
+<span class="poster-play">
+        ▶
+       </span>
+</div>
+<div class="pt-2">
+<h3>Barbie</h3>
+<p>2023<span> · </span>Comedia · Fantasía</p>
+</div>
+</a>
+</div>
+<div class="col">
+<a class="content-card" href="../contenido/detalle-pelicula.html">
+<div class="poster">
+<img alt="Póster de Spider-Man: A través del Spider-Verso" loading="lazy" src="https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg"/>
+<span class="poster-label">
+        Película
+       </span>
+<span class="poster-play">
+        ▶
+       </span>
+</div>
+<div class="pt-2">
+<h3>Spider-Man: A través del Spider-Verso</h3>
+<p>2023<span> · </span>Animación · Acción</p>
+</div>
+</a>
+</div>
+<div class="col">
+<a class="content-card" href="../contenido/detalle-pelicula.html">
+<div class="poster">
+<img alt="Póster de Interestelar" loading="lazy" src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"/>
+<span class="poster-label">
+        Película
+       </span>
+<span class="poster-play">
+        ▶
+       </span>
+</div>
+<div class="pt-2">
+<h3>Interestelar</h3>
+<p>2014<span> · </span>Ciencia ficción · Drama</p>
+</div>
+</a>
+</div>
+<div class="col">
+<a class="content-card" href="../contenido/detalle-pelicula.html">
+<div class="poster">
+<img alt="Póster de The Batman" loading="lazy" src="https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg"/>
+<span class="poster-label">
+        Película
+       </span>
+<span class="poster-play">
+        ▶
+       </span>
+</div>
+<div class="pt-2">
+<h3>The Batman</h3>
+<p>2022<span> · </span>Acción · Crimen</p>
+</div>
+</a>
+</div>
+<div class="col">
+<a class="content-card" href="../contenido/detalle-pelicula.html">
+<div class="poster">
+<img alt="Póster de El origen (Inception)" loading="lazy" src="https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg"/>
+<span class="poster-label">
+        Película
+       </span>
+<span class="poster-play">
+        ▶
+       </span>
+</div>
+<div class="pt-2">
+<h3>El origen (Inception)</h3>
+<p>2010<span> · </span>Ciencia ficción · Acción</p>
+</div>
+</a>
+</div>
+<div class="col">
+<a class="content-card" href="../contenido/detalle-pelicula.html">
+<div class="poster">
+<img alt="Póster de El caballero de la noche" loading="lazy" src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg"/>
+<span class="poster-label">
+        Película
+       </span>
+<span class="poster-play">
+        ▶
+       </span>
+</div>
+<div class="pt-2">
+<h3>El caballero de la noche</h3>
+<p>2008<span> · </span>Acción · Drama</p>
+</div>
+</a>
+</div>
+<div class="col">
+<a class="content-card" href="../contenido/detalle-pelicula.html">
+<div class="poster">
+<img alt="Póster de Todo en todas partes al mismo tiempo" loading="lazy" src="https://image.tmdb.org/t/p/w500/w3LxiVYdWWRvEVdn5RYq6jIqkb1.jpg"/>
+<span class="poster-label">
+        Película
+       </span>
+<span class="poster-play">
+        ▶
+       </span>
+</div>
+<div class="pt-2">
+<h3>Todo en todas partes al mismo tiempo</h3>
+<p>2022<span> · </span>Ciencia ficción · Comedia</p>
+</div>
+</a>
+</div>
+<div class="col">
+<a class="content-card" href="../contenido/detalle-pelicula.html">
+<div class="poster">
+<img alt="Póster de John Wick 4" loading="lazy" src="https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg"/>
+<span class="poster-label">
+        Película
+       </span>
+<span class="poster-play">
+        ▶
+       </span>
+</div>
+<div class="pt-2">
+<h3>John Wick 4</h3>
+<p>2023<span> · </span>Acción · Suspenso</p>
+</div>
+</a>
+</div>
+</div>
+</main>
+<!-- Pie de página con información y enlaces secundarios. -->
+<footer class="site-footer">
+<div class="container d-flex flex-wrap justify-content-between gap-3">
+<a href="admin/dashboard.html">
+      Panel administrativo
+     </a>
+     ·
+     <a href="pages/cuenta/login.html">
+      Acceso
+     </a>
+</span>
+</div>
+</footer>
+<!-- Bootstrap JavaScript: activa componentes como el menú desplegable en móvil. -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+<!-- Filtros del catálogo y carga de películas registradas en la API. -->
+<script src="../../assets/js/app.js">
+</script>
+<script src="../../assets/js/catalog-movies.js">
+</script>
+</body>
+</html>
