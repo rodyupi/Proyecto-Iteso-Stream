@@ -10,7 +10,7 @@
 
 ## 2. Configurar el proyecto
 
-1. En la carpeta `ITESOSTREAM`, copia `.env.example` como `.env`.
+1. En la raíz del repositorio, copia `.env.example` como `.env`.
 2. Asigna la cadena a `MONGODB_URI`.
 3. Genera un `JWT_SECRET` aleatorio de 32 caracteres o más.
 4. Mantén `NODE_ENV=development` durante las pruebas locales.
@@ -32,19 +32,18 @@
 - Reproducir un tráiler con sesión iniciada y comprobar que aparece en el historial.
 - Reiniciar el servidor y comprobar que los datos persisten en MongoDB.
 
-## 4. Subir a GitHub
+## 4. Subir cambios a GitHub
 
-Desde la carpeta `ITESOSTREAM`:
+El repositorio ya existe (`rodyupi/Proyecto-Iteso-Stream`). Desde la raíz del repositorio:
 
 ```bash
-git init
 git add .
 git status
-git commit -m "Prepare ITESOSTREAM V1 for MongoDB"
-git branch -M main
-git remote add origin https://github.com/USUARIO/ITESOSTREAM.git
-git push -u origin main
+git commit -m "Describe aquí el cambio"
+git push
 ```
+
+Cada push a `main` dispara un nuevo deploy en Render (ver sección 6).
 
 Antes de `git commit`, revisa `git status` y confirma que `.env`, contraseñas, tokens, archivos privados y `node_modules/` no estén incluidos. `.gitignore` ya excluye `.env`, `node_modules/` y los archivos subidos a `server/uploads/`.
 
@@ -56,6 +55,18 @@ Configúralas en el panel del hosting, no en GitHub:
 - `MONGODB_URI=...`
 - `JWT_SECRET=...` (mínimo 32 caracteres, privado)
 - `PORT` (si el proveedor lo requiere)
-- `TRUST_PROXY=1` únicamente cuando la aplicación esté detrás de un proxy confiable.
+- `TRUST_PROXY=1` únicamente cuando la aplicación esté detrás de un proxy confiable. En Render no hace falta: el servidor lo activa solo al detectar la variable `RENDER`.
 
 En producción el servidor rechaza iniciar si falta `MONGODB_URI` o si `JWT_SECRET` no cumple los requisitos mínimos.
+
+## 6. Render
+
+- Render despliega directamente desde GitHub: cada push a `main` construye y publica una versión nueva. Si el deploy falla, sigue sirviendo la versión anterior.
+- Configuración del servicio (Settings → Build & Deploy):
+  - **Root Directory:** vacío (la raíz del repositorio).
+  - **Build Command:** `npm install`
+  - **Start Command:** `npm start`
+  - **Health Check Path:** `/api/v1/health`
+- Las variables (`MONGODB_URI`, `JWT_SECRET`) se configuran en Environment, nunca en el repositorio. Render define `NODE_ENV=production` automáticamente.
+- En el plan gratuito el servicio se duerme tras 15 minutos sin visitas y tarda alrededor de un minuto en despertar: ábrelo unos minutos antes de una demo.
+- El disco de Render es temporal: las imágenes subidas como archivo a `server/uploads/` se pierden en cada deploy o reinicio. Para portadas usa URLs públicas.

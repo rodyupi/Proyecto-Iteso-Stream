@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="es">
-<!-- Panel administrativo de demostración: resumen general y accesos a gestión. -->
+<!-- Panel administrativo: resumen general y accesos a gestión. -->
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
@@ -110,7 +110,7 @@
       ↗ Ver plataforma
      </a>
 <span>
-      Modo público · demo
+      Sesión de administrador
      </span>
 </div>
 </aside>
@@ -141,178 +141,38 @@
        Resumen general de ITESOSTREAM.
       </p>
 </div>
-<span class="badge text-bg-success">
-      Modo demostración
-     </span>
 </div>
 <div class="row g-3 mb-4">
-<div class="col-6 col-xl-3">
-<div class="metric-card">
-<small>
-        Películas
-       </small>
-<strong>
-        24
-       </strong>
-<span>
-        Catálogo de muestra
-       </span>
-</div>
-</div>
-<div class="col-6 col-xl-3">
-<div class="metric-card">
-<small>
-        Series
-       </small>
-<strong>
-        12
-       </strong>
-<span>
-        Catálogo de muestra
-       </span>
-</div>
-</div>
-<div class="col-6 col-xl-3">
-<div class="metric-card">
-<small>
-        Usuarios
-       </small>
-<strong>
-        08
-       </strong>
-<span>
-        Registros ficticios
-       </span>
-</div>
-</div>
-<div class="col-6 col-xl-3">
-<div class="metric-card">
-<small>
-        Tráilers
-       </small>
-<strong>
-        36
-       </strong>
-<span>
-        URLs de ejemplo
-       </span>
-</div>
-</div>
+<div class="col-6 col-xl-3"><div class="metric-card"><small>Películas</small><strong data-metric="movies">—</strong><span>Registradas en el catálogo</span></div></div>
+<div class="col-6 col-xl-3"><div class="metric-card"><small>Series</small><strong data-metric="series">—</strong><span>Registradas en el catálogo</span></div></div>
+<div class="col-6 col-xl-3"><div class="metric-card"><small>Usuarios</small><strong data-metric="users">—</strong><span>Cuentas registradas</span></div></div>
+<div class="col-6 col-xl-3"><div class="metric-card"><small>Tráilers</small><strong data-metric="trailers">—</strong><span>Vinculados a contenido</span></div></div>
 </div>
 <div class="row g-3">
 <div class="col-lg-7">
-<!-- Panel que agrupa tablas, formularios o información de gestión. -->
 <div class="admin-panel">
-<h2>
-        Contenido reciente
-       </h2>
+<h2>Contenido reciente</h2>
 <div class="admin-table-wrap">
 <table class="table align-middle">
-<thead>
-<tr>
-<th>
-            Contenido
-           </th>
-<th>
-            Tipo
-           </th>
-<th>
-            Estado
-           </th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<img alt="Póster de Dune: Parte Dos" class="table-thumb" src="https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohI6oy4D0C6h4w4D8.jpg"/>
-            Dune: Parte Dos
-           </td>
-<td>
-            Película
-           </td>
-<td>
-<span class="badge text-bg-success">
-             Activo
-            </span>
-</td>
-</tr>
-<tr>
-<td>
-<img alt="Póster de Dune: Parte Dos" class="table-thumb" src="https://image.tmdb.org/t/p/w500/x2LSRK2Cm7MZhjluni1msVJ3wDF.jpg"/>
-            Stranger Things
-           </td>
-<td>
-            Serie
-           </td>
-<td>
-<span class="badge text-bg-success">
-             Activo
-            </span>
-</td>
-</tr>
-<tr>
-<td>
-<img alt="Póster de Dune: Parte Dos" class="table-thumb" src="https://image.tmdb.org/t/p/w500/x2LSRK2Cm7MZhjluni1msVJ3wDF.jpg"/>
-            Wednesday
-           </td>
-<td>
-            Película
-           </td>
-<td>
-<span class="badge text-bg-success">
-             Activo
-            </span>
-</td>
-</tr>
-</tbody>
+<thead><tr><th>Contenido</th><th>Tipo</th><th>Estado</th></tr></thead>
+<tbody id="recentContent"><tr><td colspan="3" class="text-secondary">Cargando…</td></tr></tbody>
 </table>
 </div>
 </div>
 </div>
 <div class="col-lg-5">
-<!-- Panel que agrupa tablas, formularios o información de gestión. -->
 <div class="admin-panel">
-<h2>
-        Accesos rápidos
-       </h2>
+<h2>Accesos rápidos</h2>
 <div class="quick-admin-grid">
-<a href="peliculas.html">
-<b>
-          ＋
-         </b>
-         Películas
-        </a>
-<a href="series.html">
-<b>
-          ＋
-         </b>
-         Series
-        </a>
-<a href="categorias.html">
-<b>
-          ＋
-         </b>
-         Categorías
-        </a>
-<a href="trailers.html">
-<b>
-          ＋
-         </b>
-         Tráilers
-        </a>
-<a href="usuarios.html">
-<b>
-          ＋
-         </b>
-         Usuarios
-        </a>
+<a href="peliculas.html"><b>＋</b> Películas</a>
+<a href="series.html"><b>＋</b> Series</a>
+<a href="categorias.html"><b>＋</b> Categorías</a>
+<a href="trailers.html"><b>＋</b> Tráilers</a>
+<a href="usuarios.html"><b>＋</b> Usuarios</a>
 </div>
 </div>
 </div>
 </div>
-<div class="alert alert-warning mt-4 mb-0">
-     Todas las páginas administrativas son públicas en esta versión. Los formularios son visuales y no realizan operaciones de backend.
-    </div>
 </section>
 </main>
 <!-- Pie de página con información y enlaces secundarios. -->
@@ -327,7 +187,7 @@
      </a>
      ·
      <a href="../pages/cuenta/login.html">
-      Acceso visual
+      Iniciar sesión
      </a>
 </span>
 </div>
@@ -335,9 +195,10 @@
 <!-- Bootstrap JavaScript: activa componentes como el menú desplegable en móvil. -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
 </script>
-<!-- JavaScript propio: filtros y búsquedas sencillas; no realiza peticiones al backend. -->
+<!-- JavaScript propio. -->
 <script src="../assets/js/app.js">
 </script>
 <script src="../assets/js/admin-auth.js"></script>
+<script src="../assets/js/admin-dashboard.js"></script>
 </body>
 </html>

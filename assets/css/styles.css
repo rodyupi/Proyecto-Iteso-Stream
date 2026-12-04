@@ -154,3 +154,57 @@ p { margin-bottom: .85rem; }
   border-color: #173e5a;
 }
 .cat-blue { background: linear-gradient(135deg, #153c58, #285a78); }
+
+/* ===== Ajustes para acercarse al mockup (versión final) ===== */
+html, body { overflow-x: hidden; }
+
+/* Portada e inicio de ficha a todo lo ancho, con imagen de fondo. */
+.hero-bleed {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  border-radius: 0;
+  box-shadow: none;
+  min-height: 520px;
+  padding-left: max(24px, calc(50vw - 50% + 12px));
+  padding-right: max(24px, calc(50vw - 50% + 12px));
+  background: #0b1510;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background-size: cover; background-position: center 30%;
+}
+.hero-bg.is-poster { filter: blur(22px) brightness(.55) saturate(1.1); transform: scale(1.15); }
+.hero-bleed::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, #08110ddd 0%, #08110d99 40%, #08110d22 75%), linear-gradient(0deg, #08110dcc 0%, transparent 35%);
+}
+.hero-bleed .hero-copy, .hero-bleed .detail-copy { z-index: 2; }
+.hero-bleed .hero-copy h1, .hero-bleed .detail-copy h1 { color: #fff; text-transform: none; font-size: clamp(34px, 5vw, 58px); }
+.hero-bleed .eyebrow { color: #a6e7c1; }
+.hero-bleed .hero-art, .hero-bleed .detail-character { z-index: 2; right: max(24px, calc(50vw - 50% + 12px)); bottom: 40px; top: 40px; height: auto; width: 26%; opacity: 1; align-items: center; }
+.hero-bleed .hero-art img, .hero-bleed .detail-character img { height: 100%; width: auto; max-width: 100%; object-fit: cover; aspect-ratio: 2 / 3; border-radius: 14px; box-shadow: 0 20px 50px #000a; }
+.hero-bleed .btn-outline-light { border-color: #ffffff88; }
+.btn.disabled { opacity: .45; }
+
+/* Login y registro: formulario a la izquierda, imagen a la derecha (como el mockup). */
+.auth-form-left .auth-art { order: 2; }
+.auth-form-left .auth-card { order: 1; }
+.auth-form-left .auth-art img { inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; filter: blur(2px) brightness(.6); transform: scale(1.04); }
+.auth-form-left .auth-art { background: #0b1510; }
+
+/* Reproductor oscuro. */
+.player-page { background: #070c09; color: #e8efe9; }
+.player-page main { color: #e8efe9; }
+.player-page main h1 { color: #fff; }
+.player-page main .text-secondary, .player-page main p.small { color: #9fb0a5 !important; }
+.player-page main .btn-outline-secondary { color: #e8efe9; border-color: #ffffff55; }
+.player-page main .btn-outline-secondary:hover { background: #ffffff1a; }
+.player-page .video-frame { box-shadow: 0 25px 60px #000c; }
+.player-page .site-footer { background: #070c09; border-top-color: #ffffff14; }
+
+@media (max-width: 767px) {
+  .hero-bleed { min-height: 460px; }
+  .hero-bleed .hero-art, .hero-bleed .detail-character { display: none; }
+  .auth-form-left .auth-art { order: 0; }
+}
+.auth-art h2 { color: #fff; }

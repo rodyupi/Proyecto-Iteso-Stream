@@ -109,7 +109,7 @@
       &nearrow; Ver plataforma
      </a>
      <span>
-      Modo p&uacute;blico &middot; demo
+      Sesi&oacute;n de administrador
      </span>
     </div>
    </aside>
@@ -137,7 +137,7 @@
        Pel&iacute;culas
       </h1>
       <p>
-       Consulta y administra los registros de demostraci&oacute;n.
+       Consulta y administra los registros del cat&aacute;logo.
       </p>
      </div>
      <button class="btn btn-success" data-bs-target="#createForm" data-bs-toggle="collapse" type="button">
@@ -156,7 +156,7 @@
         <div class="col-md-6"><label class="form-label" for="movieGenre">Género</label><input class="form-control" id="movieGenre" name="genre" placeholder="Ciencia ficción"/></div><div class="col-md-6"><label class="form-label">Director</label><input class="form-control" name="director" placeholder="Nombre del director"/></div><div class="col-md-6"><label class="form-label">Imagen de fondo (URL)</label><input class="form-control" name="backgroundImage" type="url" placeholder="https://..."/></div><div class="col-12"><label class="form-label">Categorías</label><div id="movieCategories" class="d-flex flex-wrap gap-3"><span class="text-secondary">Cargando categorías…</span></div></div>
         <div class="col-md-6"><label class="form-label" for="movieTrailer">Link del tráiler en YouTube *</label><input class="form-control" id="movieTrailer" name="trailerUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." required/></div>
         <div class="col-md-6"><label class="form-label" for="thumbnailUrl">Thumbnail por URL</label><input class="form-control" id="thumbnailUrl" name="thumbnailUrl" type="url" placeholder="https://.../portada.jpg"/></div>
-        <div class="col-md-6"><label class="form-label" for="thumbnailFile">O subir imagen (JPG, PNG, WEBP o GIF; máx. 5 MB)</label><input class="form-control" id="thumbnailFile" name="thumbnailFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"/></div>
+        <div class="col-md-6"><label class="form-label" for="thumbnailFile">O subir imagen (JPG, PNG, WEBP o GIF; máx. 5 MB)</label><input class="form-control" id="thumbnailFile" name="thumbnailFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"/><div class="form-text">En el servidor publicado los archivos subidos se borran al reiniciar; de preferencia usa una URL.</div></div>
         <div class="col-12"><label class="form-label" for="movieDescription">Descripción *</label><textarea class="form-control" id="movieDescription" name="description" rows="3" required maxlength="2000"></textarea></div>
        </div>
        <div class="d-flex gap-2 mt-3"><button class="btn btn-success" type="submit">Guardar película</button><button class="btn btn-outline-secondary" type="reset">Limpiar</button></div>
@@ -190,7 +190,7 @@
      </a>
      &middot;
      <a href="../pages/cuenta/login.html">
-      Acceso visual
+      Iniciar sesión
      </a>
     </span>
    </div>

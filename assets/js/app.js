@@ -133,8 +133,17 @@ document.addEventListener('DOMContentLoaded', async function () {
         featuredMovie.genre
       ].filter(Boolean).join(' · ');
     }
-    if (image && featuredMovie.thumbnail) {
-      image.src = featuredMovie.thumbnail;
+    // Fondo a lo ancho: imagen de fondo propia si existe; si no, el póster difuminado y el póster a la derecha.
+    const poster = featuredMovie.thumbnail || featuredMovie.imagen_portada;
+    const backdrop = featuredMovie.backgroundImage || featuredMovie.imagen_fondo;
+    const ownBackdrop = backdrop && backdrop !== poster;
+    const bg = document.getElementById('homeFeaturedBackdrop');
+    if (bg && (ownBackdrop || poster)) {
+      bg.style.backgroundImage = `url("${encodeURI(ownBackdrop ? backdrop : poster)}")`;
+      bg.classList.toggle('is-poster', !ownBackdrop);
+    }
+    if (image && poster && !ownBackdrop) {
+      image.src = poster;
       image.alt = `Póster de ${featuredMovie.title || 'película destacada'}`;
       image.hidden = false;
     }
@@ -150,4 +159,16 @@ document.addEventListener('DOMContentLoaded', async function () {
     renderGrid(discoveryGrid, [], 'Comprueba que el servidor esté activo e inténtalo de nuevo.');
     if (moviesGrid) moviesGrid.closest('.section-block').hidden = true;
   }
+});
+
+// El enlace al panel administrativo solo se muestra a administradores (la API valida el rol de todos modos).
+document.addEventListener('DOMContentLoaded', function () {
+  let user = null;
+  try { user = JSON.parse(sessionStorage.getItem('itesostreamUser') || 'null'); } catch { user = null; }
+  if (user?.tipo_usuario === 'administrador') return;
+  document.querySelectorAll('a[href$="admin/dashboard.html"]').forEach(link => {
+    const separator = link.nextSibling;
+    if (separator && separator.nodeType === Node.TEXT_NODE && separator.textContent.trim() === '·') separator.textContent = '';
+    (link.closest('.nav-item') || link).hidden = true;
+  });
 });
