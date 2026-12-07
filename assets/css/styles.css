@@ -208,3 +208,6 @@ html, body { overflow-x: hidden; }
   .auth-form-left .auth-art { order: 0; }
 }
 .auth-art h2 { color: #fff; }
+
+/* Íconos dentro de botones: el clic se registra en el botón, no en el ícono. */
+.btn .bi { pointer-events: none; }
