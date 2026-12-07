@@ -27,7 +27,6 @@ npm start                 # http://localhost:3000
 - Sin `MONGODB_URI` (solo en desarrollo) usuarios y películas se guardan en `server/data/*.json`; series, categorías y tráilers requieren MongoDB.
 - `GET /api/v1/health` indica si el servidor está usando `mongodb` o `json-local`.
 
-Guía paso a paso de MongoDB Atlas y Render: [`docs/MONGODB_ATLAS_Y_GITHUB.md`](docs/MONGODB_ATLAS_Y_GITHUB.md).
 
 ## API REST
 
@@ -76,9 +75,4 @@ server/scripts/       seed y create-admin
 docs/                 Diseño de la API y guía de MongoDB Atlas / Render
 ```
 
-## Despliegue en Render
 
-- Root Directory vacío, Build `npm install`, Start `npm start`, Health Check Path `/api/v1/health`.
-- Variables en Render (no en GitHub): `MONGODB_URI` y `JWT_SECRET`. Render pone `NODE_ENV=production` y `RENDER=true` (el servidor activa `trust proxy` automáticamente).
-- Cada push a `main` hace un deploy nuevo; si falla, Render mantiene la versión anterior.
-- En el plan gratuito el servicio se duerme tras 15 minutos sin visitas; ábrelo antes de una demo.
