@@ -211,3 +211,8 @@ html, body { overflow-x: hidden; }
 
 /* Íconos dentro de botones: el clic se registra en el botón, no en el ícono. */
 .btn .bi { pointer-events: none; }
+
+/* Página de error 404. */
+.error-page { max-width: 520px; padding: 70px 0; }
+.error-page h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 800; margin: 10px 0; }
+.error-page p { color: var(--muted); margin-bottom: 24px; }

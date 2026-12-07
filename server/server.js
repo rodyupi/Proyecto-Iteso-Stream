@@ -40,6 +40,9 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 for (const folder of ['assets', 'pages', 'admin']) app.use(`/${folder}`, express.static(path.join(root, folder)));
 app.get(['/', '/index.html'], (_req, res) => res.sendFile(path.join(root, 'index.html')));
 
+// Cualquier otra dirección del sitio muestra la página de error 404.
+app.use((_req, res) => res.status(404).sendFile(path.join(root, 'pages', 'error', '404.html')));
+
 // Manejo centralizado de errores: siempre responde JSON.
 app.use((error, _req, res, _next) => {
   if (error.type === 'entity.parse.failed') return res.status(400).json({ error: 'El cuerpo de la petición no es JSON válido.' });
